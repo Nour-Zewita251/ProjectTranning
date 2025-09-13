@@ -1,12 +1,12 @@
-import 'package:app_store/core/helpers/App_Styles.dart';
-import 'package:app_store/screens/button_nav/cart_screen/cubit/cart_cubit.dart';
-import 'package:app_store/screens/product%20%20details%20screen/producrdetails_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
-import '../core/helpers/App_assets.dart';
-import '../core/helpers/App_colors.dart';
-import '../screens/button_nav/home screen/cubit/product_cubit.dart';
+
+import '../../core/helpers/App_assets.dart';
+import '../../core/helpers/App_colors.dart';
+import '../../core/helpers/app_text_styles.dart';
+import '../home.nav/controller/cart_cubit/cart_cubit.dart';
+import '../home.nav/controller/product_cubit/product_cubit.dart';
 
 class AllProductHomePage extends StatelessWidget {
   const AllProductHomePage({super.key});
@@ -18,18 +18,18 @@ class AllProductHomePage extends StatelessWidget {
         if (state is ProductLoading) {
           return Center(
             child: Lottie.asset(
-              AppAssets.loadingAssets,
+              AppAssets.loadingJson,
               width: 150,
               height: 150,
               fit: BoxFit.contain,
             ),
           );
         }
-        if (state is Productfailure) {
+        if (state is ProductFailure) {
           return Center(
               child: Text(
                 "No data",
-                style: AppStyles.kAppStyle32black,
+                style: AppTextStyles.textStyle32Black,
               ));
         }
 
@@ -50,12 +50,12 @@ class AllProductHomePage extends StatelessWidget {
                       MaterialPageRoute(
                           builder: (context) => BlocProvider.value(
                             value: CartCubit(),
-                            child: ProducrdetailsScreen(
+                            child: allproduct(
                                 model: state.model[index]),
                           )));
                 },
                 child: Container(
-                  color: AppColors.scaffoldColor,
+                  color: AppColors.scaffoldBackGroundColor,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -63,12 +63,12 @@ class AllProductHomePage extends StatelessWidget {
                           child: Image.network(state.model[index].image ?? "")),
                       Text(
                         state.model[index].title ?? "Fit Polo T Shirt",
-                        style: AppStyles.kAppStyleProducName,
+                        style: AppTextStyles.kTextStyle14MediumWhite,
                         maxLines: 1,
                       ),
                       Text(
                         r"$" + state.model[index].price.toString(),
-                        style: AppStyles.kAppStyleProductPrice,
+                        style: AppTextStyles.kTextStyle14MediumWhite,
                       )
                     ],
                   ),

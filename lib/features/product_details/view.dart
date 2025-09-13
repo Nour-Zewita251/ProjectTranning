@@ -5,6 +5,7 @@ import 'package:men_store/core/helpers/app_buttom.dart';
 import 'package:men_store/core/helpers/app_text_styles.dart';
 import 'package:men_store/models/product_model.dart';
 import '../../core/helpers/snack_bar.dart';
+import '../home.nav/controller/cart_cubit/cart_cubit.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   const ProductDetailsScreen({super.key, required this.model});

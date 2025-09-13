@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:men_store_cis_training/core/helpers/app_assets.dart';
-import 'package:men_store_cis_training/features/auth/login/view.dart';
+import 'package:men_store/core/helpers/app_assets.dart';
+import 'package:men_store/features/auth/view.dart';
 
 import '../../core/helpers/cache_helper.dart';
-import '../home_nav/view.dart';
+import '../home.nav/view.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

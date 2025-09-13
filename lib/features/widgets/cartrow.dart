@@ -1,5 +1,6 @@
-import 'package:app_store/core/helpers/App_Styles.dart';
 import 'package:flutter/material.dart';
+
+import '../../core/helpers/app_text_styles.dart';
 
 class CartRow extends StatelessWidget {
   CartRow(
@@ -19,9 +20,9 @@ class CartRow extends StatelessWidget {
         children: [
           Text(label,
               style: isgray
-                  ? AppStyles.kAppStyle16gray
-                  : AppStyles.kAppStyle16gray.copyWith(color: Colors.black)),
-          Text(value, style: AppStyles.kAppStyleProducName),
+                  ? AppTextStyles.kTextStyle16Grey
+                  : AppTextStyles.kTextStyle16Grey.copyWith(color: Colors.black)),
+          Text(value, style: AppTextStyles.kTextStyle16MediumGrey),
         ],
       ),
     );

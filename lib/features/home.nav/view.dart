@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:men_store_cis_training/core/helpers/app_assets.dart';
-import 'package:men_store_cis_training/core/helpers/app_colors.dart';
-import 'package:men_store_cis_training/features/home_nav/controller/cart_cubit/cart_cubit.dart';
-import 'package:men_store_cis_training/features/home_nav/Screens/account.dart';
-import 'package:men_store_cis_training/features/home_nav/Screens/cart.dart';
-import 'package:men_store_cis_training/features/home_nav/Screens/home_page.dart';
+import 'package:men_store/core/helpers/app_assets.dart';
+import 'package:men_store/core/helpers/app_colors.dart';
+
+import 'Screens/account.dart';
+import 'Screens/cart.dart';
+import 'Screens/home_page.dart';
+import 'controller/cart_cubit/cart_cubit.dart';
+
 
 class HomeNavScreen extends StatefulWidget {
   const HomeNavScreen({super.key});

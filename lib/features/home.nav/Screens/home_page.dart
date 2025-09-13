@@ -1,21 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:men_store_cis_training/features/home_nav/screens/login.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:men_store_cis_training/core/helpers/app_colors.dart';
-import 'package:men_store_cis_training/core/helpers/app_text_styles.dart';
-import 'package:men_store_cis_training/features/home_nav/controller/cart_cubit/cart_cubit.dart';
-import 'package:men_store_cis_training/features/home_nav/controller/category_cubit/category_cubit.dart';
-import 'package:men_store_cis_training/features/home_nav/controller/product_cubit/product_cubit.dart';
-import 'package:men_store_cis_training/features/product_details/view.dart';
-import '../../../core/helpers/app_assets.dart';
+
+import '../../../core/helpers/App_assets.dart';
+import '../../../core/helpers/App_colors.dart';
 import '../../../core/helpers/app_field.dart';
-import '../../../core/helpers/app_loading.dart';
-part '../parts/all_categories.dart';
-part '../parts/all_product_home_page.dart';
+import '../../../core/helpers/app_text_styles.dart';
+import '../../widgets/all_product.dart';
+import '../controller/category_cubit/category_cubit.dart';
+import '../controller/product_cubit/product_cubit.dart';
+import '../parts/all_categorise.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(

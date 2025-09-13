@@ -1,12 +1,16 @@
-part of 'package:men_store_cis_training/features/home_nav/Screens/cart.dart';
-class CartItemWidget extends StatelessWidget {
-  const CartItemWidget({
-    super.key, required this.amount,
-  });
-  final String amount;
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../core/helpers/App_assets.dart';
+import '../../../core/helpers/App_colors.dart';
+import '../../../core/helpers/app_text_styles.dart';
+
+class CartItem extends StatelessWidget {
+   CartItem({super.key,required this.amount});
+ String amount;
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return  Container(
       padding: EdgeInsets.symmetric(horizontal: 8.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10.r),
@@ -73,5 +77,6 @@ class CartItemWidget extends StatelessWidget {
       ),
 
     );
+
   }
 }

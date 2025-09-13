@@ -1,10 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'features/home.nav/Screens/signup.dart';
-import 'package:men_store/features/home.nav/Screens/login.dart';
 import 'package:men_store/core/networking/dio_helper.dart';
 
-import 'package:men_store/features/splash/view.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   DioHelper.initDio();
@@ -14,7 +13,7 @@ void main() async {
     EasyLocalization(
         supportedLocales: [Locale('en'), Locale('ar')],
         path: 'assets/translations',
-        fallbackLocale: Locale('en')
+        fallbackLocale: Locale('en'),
         startLocale: Locale('en'),
         child: MyApp()
     ),
@@ -38,8 +37,7 @@ class MyApp extends StatelessWidget {
           home: child,
         );
       },
-      child: const f(),
-    );
+        child: const SignUpScreen());
   }
 }
 

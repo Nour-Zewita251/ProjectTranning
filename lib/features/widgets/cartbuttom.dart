@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../core/helpers/App_colors.dart';
+
+import '../../core/helpers/App_colors.dart';
 
 class CartButton extends StatelessWidget {
   CartButton({required this.icon});
@@ -10,7 +11,7 @@ class CartButton extends StatelessWidget {
       width: 23,
       height: 23,
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor),
+        border: Border.all(color: AppColors.borderFieldColor),
         shape: BoxShape.rectangle,
       ),
       child: Icon(icon, size: 18),

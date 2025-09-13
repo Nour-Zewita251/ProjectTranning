@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'features/home.nav/Screens/signup.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:men_store/features/home.nav/Screens/signup.dart';
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -17,7 +17,7 @@ class MyApp extends StatelessWidget {
     );
   }
 }
-);}}
+
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});

@@ -1,10 +1,10 @@
-import 'package:app_store/core/helpers/App_Styles.dart';
-import 'package:app_store/core/helpers/App_assets.dart';
-import 'package:app_store/core/helpers/App_colors.dart';
-import 'package:app_store/core/helpers/cash_helper.dart';
-import 'package:app_store/screens/auth/login/login_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../core/helpers/App_assets.dart';
+import '../../core/helpers/app_colors.dart';
+import '../../core/helpers/app_text_styles.dart';
+import '../auth/view.dart';
 
 class LogOutSheet {
   static void show(BuildContext context) {
@@ -12,7 +12,7 @@ class LogOutSheet {
         context: context,
         builder: (context) {
           return Dialog(
-            backgroundColor: AppColors.scaffoldColor,
+            backgroundColor: AppColors.scaffoldBackGroundColor,
             // shape:
             //     BeveledRectangleBorder(borderRadius: BorderRadius.circular(10)),
             child: SizedBox(
@@ -22,14 +22,14 @@ class LogOutSheet {
                 mainAxisAlignment: MainAxisAlignment.center,
                 spacing: 10,
                 children: [
-                  SvgPicture.asset(AppAssets.warningAssets),
+                  SvgPicture.asset(AppAssets.warning),
                   Text(
                     "Logout?",
-                    style: AppStyles.kAppStyleProducName,
+                    style: AppTextStyles.kTextStyle16Grey,
                   ),
                   Text(
                     "Are you sure you want to logout?",
-                    style: AppStyles.kAppStyle16gray,
+                    style: AppTextStyles.kTextStyle16Grey,
                   ),
                   ElevatedButton(
                       onPressed: () {
@@ -48,7 +48,7 @@ class LogOutSheet {
                       ),
                       child: Text(
                         "Yes,Logout",
-                        style: AppStyles.kAppStyle16white,
+                        style: AppTextStyles.kTextStyle14MediumWhite,
                       )),
                   OutlinedButton(
                       onPressed: () {
@@ -56,16 +56,15 @@ class LogOutSheet {
                       },
                       style: OutlinedButton.styleFrom(
                         shape: RoundedRectangleBorder(
-                          side: BorderSide(color: AppColors.borderColor),
+                          side: BorderSide(color: AppColors.borderFieldColor),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         fixedSize: Size(270, 50),
-                        backgroundColor: AppColors.scaffoldColor,
+                        backgroundColor: AppColors.scaffoldBackGroundColor,
                       ),
                       child: Text(
                         "No,Cancel",
-                        style: AppStyles.kAppStyle16white
-                            .copyWith(color: Colors.black),
+                        style: AppTextStyles.kTextStyle24MediumBlack, ,
                       ))
                 ],
               ),

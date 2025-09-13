@@ -1,4 +1,11 @@
-part of '../Screens/home_page.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../core/helpers/App_colors.dart';
+import '../controller/category_cubit/category_cubit.dart';
+import '../controller/product_cubit/product_cubit.dart';
+
+
 
 class AllCategories extends StatelessWidget {
   const AllCategories({super.key});

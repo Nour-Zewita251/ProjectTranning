@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:men_store_cis_training/core/networking/app_end_points.dart';
-import 'package:men_store_cis_training/core/networking/dio_helper.dart';
-import 'package:men_store_cis_training/models/product_model.dart';
+import 'package:men_store/core/networking/app_end_points.dart';
+import 'package:men_store/core/networking/dio_helper.dart';
+import 'package:men_store/models/product_model.dart';
 part 'product_state.dart';
 
 class ProductCubit extends Cubit<ProductStates>{

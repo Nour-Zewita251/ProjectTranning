@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:men_store_cis_training/core/networking/dio_helper.dart';
+import 'package:men_store/core/networking/dio_helper.dart';
 import '../../../../core/networking/app_end_points.dart';
 part 'category_state.dart';
 

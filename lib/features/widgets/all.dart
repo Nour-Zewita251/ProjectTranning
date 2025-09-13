@@ -1,9 +1,9 @@
-import 'package:app_store/screens/button_nav/home%20screen/category/cubit/category_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../core/helpers/App_Styles.dart';
-import '../core/helpers/App_colors.dart';
-import '../screens/button_nav/home screen/cubit/product_cubit.dart';
+
+import '../../core/helpers/App_colors.dart';
+import '../home.nav/controller/category_cubit/category_cubit.dart';
+import '../home.nav/controller/product_cubit/product_cubit.dart' show ProductCubit;
 
 class AllCategory extends StatefulWidget {
   const AllCategory({super.key});
@@ -32,7 +32,7 @@ class _AllCategoryState extends State<AllCategory> {
                     });
                     if (state.model[index] == 'All') {
                       BlocProvider.of<ProductCubit>(context)
-                          .getAllProduct();
+                          .getAllProducts();
                     } else {
                       BlocProvider.of<ProductCubit>(context)
                           .getCategoryProduct(state.model[index]);

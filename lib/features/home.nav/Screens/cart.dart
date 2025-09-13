@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:men_store_cis_training/core/helpers/app_assets.dart';
-import 'package:men_store_cis_training/core/helpers/app_colors.dart';
-import 'package:men_store_cis_training/core/helpers/app_loading.dart';
-import 'package:men_store_cis_training/core/helpers/app_text_styles.dart';
-import 'package:men_store_cis_training/features/home_nav/controller/cart_cubit/cart_cubit.dart';
+import 'package:men_store/core/helpers/app_loading.dart';
+import 'package:men_store/core/helpers/app_text_styles.dart';
+import 'package:men_store/features/home.nav/widgets/cart_item.dart';
 
-part '../../widgets/cart_item.dart';
+import '../controller/cart_cubit/cart_cubit.dart';
+
 
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
@@ -47,7 +46,7 @@ class CartScreen extends StatelessWidget {
                         height: 12.h,
                       ),
                       itemCount: state.model[0].products!.length,
-                      itemBuilder: (context, index) => CartItemWidget(
+                      itemBuilder: (context, index) => CartItem(
                         amount:state.model[0].products![index].quantity.toString() ,
 
                       ));

@@ -1,77 +1,78 @@
-part of 'package:men_store_cis_training/features/home_nav/Screens/cart.dart';
-class CartItemWidget extends StatelessWidget {
-  const CartItemWidget({
-    super.key, required this.amount,
-  });
+part of 'package:app_store/screens/button_nav/cart_screen/cart_screen.dart';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+import '../../core/helpers/App_assets.dart';
+import '../../core/helpers/App_colors.dart';
+import '../../core/helpers/app_text_styles.dart';
+import 'cartbuttom.dart';
+
+class CartItem extends StatelessWidget {
+  CartItem({super.key, required this.amount});
   final String amount;
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w),
+      margin: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(color: AppColors.greyColor),
+        border: Border.all(color: AppColors.borderFieldColor),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
+          Image.asset(
+            AppAssets.tShirt,
+            width: 60,
+            height: 60,
+            fit: BoxFit.cover,
+          ),
+          const SizedBox(width: 12),
           Expanded(
-              child: Image.asset(AppAssets.tShirt)),
-          Expanded(
-            flex: 3,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text("Fit Slogan",style: AppTextStyles.kTextStyle14MediumWhite.copyWith(color: Colors.black),),
-                    Icon(Icons.delete,color: Colors.red,)
-
+                    Text("Regular Fit Slogan",
+                        style:
+                        AppTextStyles.kTextStyle16Grey.copyWith(fontSize: 14)),
+                    SvgPicture.asset(
+                      AppAssets.trashSvg,
+                      height: 20,
+                    ),
                   ],
                 ),
-                Text("Size L",style: AppTextStyles.kTextStyle16MediumGrey,),
-                SizedBox(height: 15.h,),
+                Text("Size L",
+                    style: AppTextStyles.kTextStyle16Grey.copyWith(fontSize: 12)),
+                SizedBox(
+                  height: 20,
+                ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(r"$1190",style: AppTextStyles.kTextStyle16MediumBlack,),
-
+                    Text("\$ 1,190",
+                        style: AppTextStyles.kTextStyle14MediumWhite
+                            .copyWith(color: Colors.black)),
                     Row(
-                      spacing: 6.w,
                       children: [
-                        Container(
-                          height: 20,width: 20,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(2.r),
-                            border: Border.all(color: AppColors.greyColor),
-                          ),
-                          child: Icon(Icons.remove,size: 15.w,),
-
+                        CartButton(icon: Icons.remove),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 8),
+                          child: Text(amount, style: TextStyle(fontSize: 16)),
                         ),
-                        Text(amount,style: AppTextStyles.kTextStyle16MediumBlack,),
-                        Container(
-                          height: 20,width: 20,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(2.r),
-                            border: Border.all(color: AppColors.greyColor),
-                          ),
-                          child: Icon(Icons.add,size: 15.w,),
-
-                        ),
-
-                      ],)
-
+                        CartButton(icon: Icons.add),
+                      ],
+                    ),
                   ],
                 ),
-
               ],
             ),
-          )
-
-
+          ),
         ],
       ),
-
     );
   }
 }
